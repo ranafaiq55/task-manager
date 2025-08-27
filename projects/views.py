@@ -1,7 +1,40 @@
 from rest_framework import viewsets, permissions
-from .models import Project, Task, Comment
-from .serializers import ProjectSerializer, TaskSerializer, CommentSerializer
+from .models import Project, Task, Comment, SubTask, TaskAttachment, Tag
+from .serializers import ProjectSerializer, TaskSerializer, CommentSerializer, SubTaskSerializer, TaskAttachmentSerializer,TagSerializer
 from activity.models import ActivityLog
+
+class TagViewSet(viewsets.ModelViewSet):
+    serializer_class = TagSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        if hasattr(user, 'profile') and user.profile.role == 'admin':
+            return Tag.objects.all()
+        return Tag.objects.filter(owner=user)
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
+
+class TaskAttachmentViewSet(viewsets.ModelViewSet):
+    serializer_class = TaskAttachmentSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        if hasattr(user, 'profile') and user.profile.role == 'admin':
+            return TaskAttachment.objects.all()
+        return TaskAttachment.objects.filter(task__project__owner=user)
+
+class SubTaskViewSet(viewsets.ModelViewSet):
+    serializer_class = SubTaskSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        if hasattr(user, 'profile') and user.profile.role == 'admin':
+            return SubTask.objects.all()
+        return SubTask.objects.filter(task__project__owner=user)
 
 class ProjectViewSet(viewsets.ModelViewSet):
     serializer_class = ProjectSerializer

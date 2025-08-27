@@ -1,9 +1,12 @@
 from rest_framework.routers import DefaultRouter
-from .views import ProjectViewSet, TaskViewSet, CommentViewSet
+from .views import ProjectViewSet, TaskViewSet, CommentViewSet, SubTaskViewSet, TaskAttachmentViewSet, TagViewSet
 
 router = DefaultRouter()
 router.register(r'projects', ProjectViewSet, basename='project')
 router.register(r'tasks', TaskViewSet, basename='task')
 router.register(r'comments', CommentViewSet, basename='comment')
+router.register(r'subtasks', SubTaskViewSet, basename='subtask')
+router.register(r'attachments', TaskAttachmentViewSet, basename='attachment')
+router.register(r'tags', TagViewSet, basename='tag')
 
 urlpatterns = router.urls

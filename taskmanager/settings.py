@@ -62,6 +62,9 @@ SWAGGER_SETTINGS = {
     'DEFAULT_INFO': 'taskmanager.urls.schema_view',
 }
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
